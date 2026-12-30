@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MessToken - Skip the Queue</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎟️ MessToken</h1>
+  <p>Order from your class. Skip the mess queue.</p>
+  <a href="staff.html">Staff Dashboard →</a>
+</header>
+
+<section class="filters">
+  <button onclick="filterMenu('All')">All</button>
+  <button onclick="filterMenu('Drinks')">Drinks</button>
+  <button onclick="filterMenu('Breakfast')">Breakfast</button>
+  <button onclick="filterMenu('Meals')">Meals</button>
+</section>
+
+<main>
+  <div id="menu"></div>
+
+  <aside id="cartBox">
+    <h2>Your Order</h2>
+    <div id="cartItems">Cart is empty</div>
+    <h3>Total: Rs.<span id="total">0</span></h3>
+    <input id="studentName" placeholder="Your name">
+    <input id="studentClass" placeholder="Class, eg: 1st Year CSE">
+    <button id="orderBtn" onclick="placeOrder()">Place Order & Get Token</button>
+    <div id="tokenBox"></div>
+  </aside>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

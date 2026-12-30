@@ -1,0 +1,23 @@
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { margin: 0; background: #fff7ed; color: #1f2937; }
+header { background: #ea580c; color: white; text-align: center; padding: 24px 16px; }
+header h1 { margin: 0; font-size: 36px; }
+header a { color: white; font-weight: bold; }
+.filters { text-align: center; padding: 16px; }
+button { background: #ea580c; color: white; border: none; padding: 10px 16px; margin: 4px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+button:hover { background: #c2410c; }
+main { display: flex; gap: 20px; max-width: 1100px; margin: auto; padding: 16px; align-items: flex-start; }
+#menu { flex: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.card { background: white; padding: 18px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); text-align: center; }
+.card .emoji { font-size: 42px; }
+.card h3 { margin: 8px 0; }
+.price { color: #ea580c; font-weight: bold; font-size: 18px; }
+#cartBox { flex: 1; background: white; padding: 20px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); position: sticky; top: 16px; }
+input { width: 100%; padding: 11px; margin: 6px 0; border: 1px solid #d1d5db; border-radius: 10px; }
+#orderBtn { width: 100%; padding: 14px; font-size: 16px; }
+#tokenBox { margin-top: 16px; text-align: center; }
+.token { border: 2px dashed #ea580c; border-radius: 16px; padding: 16px; background: #fff7ed; }
+.token h2 { color: #ea580c; font-size: 34px; margin: 6px 0; }
+.status { font-weight: bold; color: #16a34a; }
+.order-card { background: white; margin: 16px auto; max-width: 700px; padding: 18px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+@media (max-width: 700px) { main { flex-direction: column; } #cartBox { width: 100%; position: static; } }
