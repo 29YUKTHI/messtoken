@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MessToken - Staff Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>👨‍🍳 Staff Dashboard</h1>
+  <p>Mess staff sees student orders here</p>
+  <a href="index.html">← Student Page</a>
+</header>
+
+<div class="order-card" style="text-align:center">
+  <h2>🔔 Now Ready for Pickup</h2>
+  <h1 id="nowServing" style="color:#16a34a">-</h1>
+</div>
+
+<div id="orders"></div>
+
+<div style="text-align:center; padding:20px">
+  <button onclick="clearOrders()">Clear All Orders</button>
+</div>
+
+<script>
+function loadOrders() {
+  let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+  const box = document.getElementById("orders");
+  const ready = orders.filter(o => o.status === "Ready for Pickup");
+  document.getElementById("nowServing").innerText =
+    ready.length ? ready.map(o => o.token).join(", ") : "-";
+
+  if (orders.length === 0) {
+    box.innerHTML = "<div class='order-card'>No orders yet</div>";
+    return;
+  }
+  box.innerHTML = orders.map((o, index) => `
+    <div class="order-card">
+      <h2>${o.token} - ${o.name}</h2>
+      <p>Class: ${o.studentClass}</p>
+      <p>Items: ${o.items.join(", ")}</p>
+      <p>Total: Rs.${o.total}</p>
+      <p class="status">Status: ${o.status}</p>
+      <button onclick="changeStatus(${index}, 'Preparing')">Start Preparing</button>
+      <button onclick="changeStatus(${index}, 'Ready for Pickup')">Mark Ready</button>
+      <button onclick="changeStatus(${index}, 'Completed')">Completed</button>
+    </div>`).join("");
+}
+
+function changeStatus(index, status) {
+  let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+  orders[index].status = status;
+  localStorage.setItem("orders", JSON.stringify(orders));
+  loadOrders();
+}
+
+function clearOrders() {
+  localStorage.removeItem("orders");
+  localStorage.removeItem("myToken");
+  loadOrders();
+}
+
+loadOrders();
+setInterval(loadOrders, 1000);
+</script>
+</body>
+</html>
